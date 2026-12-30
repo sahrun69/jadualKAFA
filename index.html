@@ -48,10 +48,10 @@ table{min-width:0}th{width:auto}td button{padding:4px 10px;margin:2px}
 <div class="alat kad"><div class="grid">
 <label class="penuh">🏫 Nama sekolah<input id="iSekolah"></label>
 <label class="penuh">👤 Nama guru<input id="iNama"></label>
-<label>📅 Hari<select id="hari"></select></label><label>🕒 Masa<input id="masa" placeholder="cth: 1:45 - 2:15"></label>
 <label>🎓 Tahun<input id="tahun" placeholder="cth: 4"></label><label>🏷️ Nama kelas<input id="kelas" placeholder="cth: Cerdas"></label>
+<label>📅 Hari<select id="hari"></select></label><label>🕒 Masa<input id="masa" placeholder="cth: 1:45 - 2:15"></label>
 <label class="penuh">📖 Subjek<input id="subjek" placeholder="cth: Al-Quran"></label>
-<button id="tambah" class="penuh">➕ Tambah</button>
+<button id="tambah" class="penuh">✏️ Tambah</button>
 <label class="penuh">🎨 Warna<select id="warna"><option value="biru">Biru &amp; Jingga</option><option value="ungu">Ungu &amp; Emas</option><option value="merah">Merah Marun &amp; Emas</option><option value="kelabu">Kelabu &amp; Biru</option></select></label>
 <button onclick="print()">🖨️ Cetak jadual</button><button id="turun">⬇️ Muat turun rekod</button>
 <label class="btn penuh">⬆️ Muat naik rekod<input id="naik" type="file" accept=".json" hidden></label>
@@ -90,7 +90,7 @@ function lukis() {
     ? '<div class="wrap"><table><tr><th>HARI</th><th>MASA</th><th>KELAS</th><th>SUBJEK</th><th class="tindakan">UBAH</th></tr>' + baris + '</table></div>'
     : '<p style="text-align:center">Belum ada jadual. Pilih hari, taip masa dan subjek, kemudian tekan Tambah.</p>';
 }
-function kosongkan() { ubahIndeks = -1; $('masa').value = $('subjek').value = $('tahun').value = $('kelas').value = ''; $('tambah').textContent = '➕ Tambah'; }
+function kosongkan() { ubahIndeks = -1; $('masa').value = $('subjek').value = $('tahun').value = $('kelas').value = ''; $('tambah').textContent = '✏️ Tambah'; }
 
 $('hari').innerHTML = HARI.map(h => '<option>' + h + '</option>').join('');
 $('hari').value = 'Ahad';
