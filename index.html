@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jadual Waktu Saya</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--a:#0f172a;--b:#1e3a8a;--aksen:#f97316;--butang:#1d4ed8;--th:#1e293b}
+:root[data-warna="biru"]{--a:#0f172a;--b:#1e3a8a;--aksen:#f97316;--butang:#1d4ed8;--th:#1e293b}
+:root[data-warna="ungu"]{--a:#2e1065;--b:#6d28d9;--aksen:#d97706;--butang:#6d28d9;--th:#3b0764}
+:root[data-warna="merah"]{--a:#4c0519;--b:#9f1239;--aksen:#b45309;--butang:#9f1239;--th:#4c0519}
+:root[data-warna="kelabu"]{--a:#111827;--b:#374151;--aksen:#0284c7;--butang:#0369a1;--th:#1f2937}
+
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:Poppins,'Segoe UI',sans-serif;margin:0;padding:20px;background:#f1f4f9;color:#172033}
+header{text-align:center;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));border-bottom:5px solid var(--aksen);border-radius:14px;padding:16px}
+h1{margin:0;font-weight:700;font-size:1.8rem;text-transform:uppercase;letter-spacing:1px}
+#sekolah{color:#fdba74;font-weight:600;text-transform:uppercase;font-size:.85rem;letter-spacing:2px}
+.alat{text-align:center;margin:12px 0}
+input,select,button{font:inherit;padding:9px 16px;margin:4px;border-radius:999px;border:1px solid #b6c2d9;background:#fff}
+button{background:var(--butang);color:#fff;border-color:var(--butang);cursor:pointer}
+#jadual h2{text-transform:uppercase;font-size:1.25rem;margin:18px 0 8px;padding-left:10px;border-left:5px solid var(--aksen)}
+.wrap{overflow-x:auto;border-radius:12px;box-shadow:0 4px 14px #0f172a1f;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:640px;table-layout:fixed;text-align:center}
+th,td{border:1px solid #dbe1ec;padding:10px 6px;overflow-wrap:anywhere}
+th{background:var(--th);color:#fff;font-weight:600}
+th[rowspan]{background:var(--aksen);color:#fff;letter-spacing:1px}
+td{font-weight:600;font-size:.95rem;letter-spacing:.3px}
+small{display:inline-block;font-weight:500;font-size:.78em;color:#475569}i{font-style:normal;font-weight:500;color:#1e3a8a}
+.rehat{background:#f3f4f6;color:#6b7280;letter-spacing:1px}
+.C{background:#ffedd5}.P{background:#ede9fe}.B{background:#e0f2fe}
+header{display:flex;align-items:center;justify-content:center;gap:28px}
+@media(max-width:600px){header{gap:8px}}
+header img{width:84px;height:84px;object-fit:contain;background:#fff;border-radius:12px;padding:6px;flex:none}
+@media(max-width:600px){header img{width:52px;height:52px;padding:3px}h1{font-size:1.1rem}}
+i.g{font-weight:400;font-size:.82em}
+#jadual>h2:first-child{margin-top:32px}
+@page{margin:8mm}
+@media print{#jadual>h2:first-child{margin-top:0}header{margin-bottom:40px}table{min-width:0}header img{width:60px;height:60px;padding:3px}.alat{display:none}body{padding:0;background:#fff;font-size:12px}header{padding:8px}h1{font-size:20px}#jadual h2{font-size:14px;margin:8px 0 4px}th,td{padding:3px}.wrap{box-shadow:none;border-radius:0;overflow:visible}section{break-inside:avoid}}
+.kad{max-width:560px;margin:16px auto;background:#fff;border-radius:16px;padding:16px;text-align:left}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.penuh{grid-column:1/-1}
+.kad label{display:block;font-weight:600;font-size:.82rem}
+.kad input,.kad select{display:block;width:100%;margin:3px 0 0;border-radius:10px}
+.kad button,.kad .btn{width:100%;margin:0;border-radius:10px;padding:10px;text-align:center;background:var(--butang);color:#fff;font-weight:600;cursor:pointer}
+summary{cursor:pointer;font-weight:600;margin:6px 0}
+.masa{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}.masa input{margin:0}
+#mesej{color:#b91c1c;margin-top:8px}
+table{min-width:0}th{width:auto}td button{padding:4px 10px;margin:2px}
+@media print{.tindakan{display:none}}</style></head><body>
+<header><div><div id="sekolah"></div><h1>JADUAL WAKTU MENGAJAR</h1><div id="pemilik"></div></div></header>
+<div class="alat kad"><div class="grid">
+<label class="penuh">🏫 Nama sekolah<input id="iSekolah"></label>
+<label class="penuh">👤 Nama guru<input id="iNama"></label>
+<label>📅 Hari<select id="hari"></select></label><label>🕒 Masa<input id="masa" placeholder="cth: 1:45 - 2:15"></label>
+<label>🎓 Tahun<input id="tahun" placeholder="cth: 4"></label><label>🏷️ Nama kelas<input id="kelas" placeholder="cth: Cerdas"></label>
+<label class="penuh">📖 Subjek<input id="subjek" placeholder="cth: Al-Quran"></label>
+<button id="tambah" class="penuh">➕ Tambah</button>
+<label class="penuh">🎨 Warna<select id="warna"><option value="biru">Biru &amp; Jingga</option><option value="ungu">Ungu &amp; Emas</option><option value="merah">Merah Marun &amp; Emas</option><option value="kelabu">Kelabu &amp; Biru</option></select></label>
+<button onclick="print()">🖨️ Cetak jadual</button><button id="turun">⬇️ Muat turun rekod</button>
+<label class="btn penuh">⬆️ Muat naik rekod<input id="naik" type="file" accept=".json" hidden></label>
+</div><div id="mesej" role="status"></div></div>
+<div id="jadual"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const HARI = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+const KUNCI = 'jadualsendiri';
+let X = { sekolah: '', nama: '', warna: 'biru', slot: [] }, ubahIndeks = -1;
+try { const t = localStorage.getItem(KUNCI); if (t) X = JSON.parse(t); }
+catch (e) { $('mesej').textContent = 'Browser ini tidak membenarkan simpanan.'; }
+
+function simpan() {
+  try { localStorage.setItem(KUNCI, JSON.stringify(X)); }
+  catch (e) { $('mesej').textContent = 'Gagal menyimpan dalam browser ini.'; }
+}
+// Susun ikut waktu mula: jam 1 hingga 6 dianggap petang
+function minit(masa) {
+  const m = String(masa).match(/(\d{1,2})[:.](\d{2})/);
+  if (!m) return 9999;
+  return ((+m[1] < 7 ? 12 : 0) + +m[1]) * 60 + +m[2];
+}
+function lukis() {
+  $('sekolah').textContent = X.sekolah.toUpperCase();
+  $('pemilik').textContent = X.nama;
+  document.documentElement.dataset.warna = X.warna;
+  const baris = HARI.map(h => {
+    const s = X.slot.map((x, i) => ({ ...x, i })).filter(x => x.hari === h).sort((a, b) => minit(a.masa) - minit(b.masa));
+    return s.map((x, n) => '<tr>' + (n ? '' : '<th rowspan="' + s.length + '">' + h.toUpperCase() + '</th>') +
+      '<td>' + esc(x.masa) + '</td><td>' + esc(((x.tahun || '') + ' ' + (x.kelas || '')).trim().toUpperCase() || '-') + '</td><td>' + esc(x.subjek) + '</td>' +
+      '<td class="tindakan"><button data-ubah="' + x.i + '" title="Ubah">✏️</button><button data-buang="' + x.i + '" title="Padam">🗑️</button></td></tr>').join('');
+  }).join('');
+  $('jadual').innerHTML = baris
+    ? '<div class="wrap"><table><tr><th>HARI</th><th>MASA</th><th>KELAS</th><th>SUBJEK</th><th class="tindakan">UBAH</th></tr>' + baris + '</table></div>'
+    : '<p style="text-align:center">Belum ada jadual. Pilih hari, taip masa dan subjek, kemudian tekan Tambah.</p>';
+}
+function kosongkan() { ubahIndeks = -1; $('masa').value = $('subjek').value = $('tahun').value = $('kelas').value = ''; $('tambah').textContent = '➕ Tambah'; }
+
+$('hari').innerHTML = HARI.map(h => '<option>' + h + '</option>').join('');
+$('hari').value = 'Ahad';
+$('tambah').onclick = () => {
+  const x = { hari: $('hari').value, masa: $('masa').value.trim(), subjek: $('subjek').value.trim(), tahun: $('tahun').value.trim(), kelas: $('kelas').value.trim() };
+  if (!x.masa || !x.subjek) { $('mesej').textContent = 'Sila isi masa dan subjek.'; return; }
+  if (ubahIndeks < 0) X.slot.push(x); else X.slot[ubahIndeks] = x;
+  $('mesej').textContent = '';
+  kosongkan(); simpan(); lukis();
+};
+$('jadual').onclick = e => {
+  const d = e.target.dataset;
+  if (d.buang !== undefined && confirm('Padam baris ini?')) { X.slot.splice(+d.buang, 1); kosongkan(); simpan(); lukis(); }
+  if (d.ubah !== undefined) {
+    const x = X.slot[+d.ubah];
+    ubahIndeks = +d.ubah; $('hari').value = x.hari; $('masa').value = x.masa; $('subjek').value = x.subjek;
+    $('tahun').value = x.tahun || ''; $('kelas').value = x.kelas || '';
+    $('tambah').textContent = '💾 Simpan perubahan';
+    $('masa').focus();
+  }
+};
+$('iSekolah').value = X.sekolah; $('iNama').value = X.nama; $('warna').value = X.warna;
+[['iSekolah','sekolah'], ['iNama','nama'], ['warna','warna']].forEach(([id, k]) => $(id).oninput = () => { X[k] = $(id).value; simpan(); lukis(); });
+$('turun').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(X)], { type: 'application/json' }));
+  a.download = 'rekod-jadual-saya.json';
+  document.body.appendChild(a); a.click(); a.remove();
+};
+$('naik').onchange = async e => {
+  try {
+    const baru = JSON.parse(await e.target.files[0].text());
+    if (!Array.isArray(baru.slot)) throw 0;
+    if (!confirm('Rekod dalam fail ini akan menggantikan jadual sedia ada. Teruskan?')) return;
+    X = baru; kosongkan(); simpan();
+    $('iSekolah').value = X.sekolah; $('iNama').value = X.nama; $('warna').value = X.warna;
+    lukis();
+  } catch (err) { $('mesej').textContent = 'Fail rekod tidak sah.'; }
+  e.target.value = '';
+};
+lukis();
+</script>
+</body></html>
